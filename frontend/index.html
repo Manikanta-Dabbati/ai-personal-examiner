@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Personal Examiner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="container">
+    <div id="error-banner" class="banner hidden">⚠ <span></span></div>
+
+    <section class="hero">
+      <h1>AI PERSONAL <span class="accent">EXAMINER</span></h1>
+      <p class="tagline"><strong>An examiner that remembers what you know.</strong></p>
+    </section>
+
+    <section class="feature-strip">
+      <div class="feature">
+        <span class="icon">🧠</span>
+        <h3>Personalized Memory</h3>
+        <p>Every answer is stored. Mastered concepts never get basic definition questions again.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📈</span>
+        <h3>Adaptive Difficulty</h3>
+        <p>Score high and questions get harder; struggle and the examiner steps down to rebuild confidence.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🔁</span>
+        <h3>Anti-Repetition</h3>
+        <p>Application-level checks reject duplicate or near-identical questions before you ever see them.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="start-form" class="form-grid">
+        <div class="field">
+          <label for="name-input">Your name</label>
+          <input type="text" id="name-input" name="name" placeholder="e.g. Rupa" maxlength="80" required />
+          <div class="hint">Returning? Use the same name and the examiner will remember your history.</div>
+        </div>
+
+        <div class="field">
+          <label>Topic</label>
+          <div class="topic-grid" id="topic-grid"></div>
+        </div>
+
+        <div class="field">
+          <label>Starting difficulty</label>
+          <div class="difficulty-grid" id="difficulty-grid"></div>
+          <div class="hint">The examiner adapts from here based on your performance.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">START EXAM</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>registerPage("home", initHomePage);</script>
+</body>
+</html>

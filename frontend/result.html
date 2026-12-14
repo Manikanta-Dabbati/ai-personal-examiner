@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis — AI Personal Examiner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="container">
+    <div id="error-banner" class="banner hidden">⚠ <span></span></div>
+
+    <div class="page-title" id="result-title">WHAT MY EXAMINER LEARNED ABOUT ME</div>
+    <div class="page-sub">A personalized analysis built from your real exam performance.</div>
+
+    <div id="user-picker" class="card hidden" style="margin-bottom:20px">
+      <div class="card-title">Load another user</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="user-id-input" placeholder="User id (e.g. 1)" style="flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text)" />
+        <button class="btn btn-primary" id="load-user-btn">LOAD</button>
+      </div>
+    </div>
+
+    <div id="loading-slot"></div>
+
+    <div id="result-root">
+      <div id="result-inner" style="display:none">
+        <div id="demo-slot"></div>
+        <section class="card"><div class="card-title">🧠 AI Observation</div><div class="observation" id="observation"></div></section>
+        <div class="stats-grid" id="stats-grid" style="margin-top:20px"></div>
+        <div class="two-col" style="margin-top:20px">
+          <section class="card"><div class="card-title">✓ Your strengths</div><ul class="points-list" id="strengths-list"></ul></section>
+          <section class="card"><div class="card-title">⚠ Your weaknesses</div><ul class="points-list" id="weaknesses-list"></ul></section>
+        </div>
+        <div class="two-col" style="margin-top:20px">
+          <section class="card">
+            <div class="card-title">🎯 Your Next Exam Strategy</div>
+            <div class="strategy-bars" id="strategy-bars"></div>
+            <div class="mastered-note" id="strategy-reason"></div>
+          </section>
+          <section class="card"><div class="card-title">👤 Learning Profile</div><div id="profile-bars"></div></section>
+        </div>
+        <section class="card" style="margin-top:20px">
+          <div class="card-title">🕒 Recent scores (oldest → newest)</div>
+          <div class="meta-row" id="recent-scores"></div>
+        </section>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="index.html">START NEXT EXAM</a>
+          <a class="btn btn-secondary" href="dashboard.html">VIEW DASHBOARD</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>registerPage("result", initResultPage);</script>
+</body>
+</html>

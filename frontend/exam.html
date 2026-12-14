@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam — AI Personal Examiner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="container">
+    <div id="demo-banner-slot"></div>
+    <div id="error-banner" class="banner hidden">⚠ <span></span></div>
+
+    <div class="exam-header">
+      <div class="question-counter" id="question-counter">Question <span>–</span></div>
+      <div class="meta-row" id="exam-actions"></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+    <section class="card" id="question-card"></section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>registerPage("exam", initExamPage);</script>
+  <script>
+    // Safety net: if init didn't attach anything (e.g. no session), keep UI alive.
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => {
+        const card = document.querySelector("#question-card");
+        if (card && !card.children.length) {
+          card.innerHTML = '<div class="state error"><span class="icon">📡</span>Could not load the exam.</div>';
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>

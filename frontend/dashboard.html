@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AI Personal Examiner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+
+  <main class="container">
+    <div id="error-banner" class="banner hidden">⚠ <span></span></div>
+
+    <div class="page-title" id="dashboard-title">Progress Dashboard</div>
+    <div class="page-sub">What the examiner knows about you, updated after every answer.</div>
+
+    <div id="user-picker" class="card hidden" style="margin-bottom:20px">
+      <div class="card-title">Load another user</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="user-id-input" placeholder="User id (e.g. 1)" style="flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);color:var(--text)" />
+        <button class="btn btn-primary" id="load-user-btn">LOAD</button>
+      </div>
+    </div>
+
+    <div id="loading-slot"></div>
+
+    <div id="dashboard-root">
+      <div id="dashboard-inner" style="display:none">
+        <div class="meta-row" style="margin-bottom:16px"><span id="dashboard-user-slot"></span></div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="two-col">
+          <section class="card"><div class="card-title">📊 Topic performance</div><div id="topic-bars"></div></section>
+          <section class="card"><div class="card-title">🏆 Concepts You've Mastered</div><div id="mastered-list"></div></section>
+        </div>
+        <section class="card" style="margin-top:20px"><div class="card-title">⚠ Areas That Need More Practice</div><div id="weak-list"></div></section>
+        <section class="card" style="margin-top:20px">
+          <div class="card-title">🗂 Exam history</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Topic</th><th>Difficulty</th><th>Question</th><th>Score</th><th>Feedback</th></tr>
+              </thead>
+              <tbody id="history-tbody"><tr><td colspan="6" class="state">No exam history yet.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>registerPage("dashboard", initDashboardPage);</script>
+</body>
+</html>
