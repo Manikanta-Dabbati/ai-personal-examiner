@@ -13,7 +13,8 @@ dotenv.load_dotenv = lambda *a, **k: None
 
 # Force mock mode and an isolated DB for the whole test run.
 os.environ["GEMINI_API_KEY"] = ""
-os.environ["EXAMINER_DB_PATH"] = os.path.join(tempfile.gettempdir(), "examiner_test.db")
+os.environ["LLM_API_KEY"] = ""
+os.environ["EXAMINER_DB_PATH"] = os.path.join(tempfile.mkdtemp(prefix="examiner-tests-"), "examiner_test.db")
 
 # Remove any leftover test database so tests start clean.
 if os.path.exists(os.environ["EXAMINER_DB_PATH"]):
