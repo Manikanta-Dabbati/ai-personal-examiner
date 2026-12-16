@@ -4,7 +4,7 @@
 
 Adaptive technical practice with concept memory, repetition filtering and explicit mock mode.
 
-[View demonstration](https://manikanta-dabbati.github.io/mr-j3-portfolio/#ai-personal-examiner) · [Engineering notes](docs/portfolio/CASE-STUDY.md) · [Implementation](app/services/difficulty.py)
+[View demonstration](https://manikanta-dabbati.github.io/#ai-personal-examiner) · [Engineering notes](docs/portfolio/CASE-STUDY.md) · [Implementation](app/services/difficulty.py)
 
 ![AI Personal Examiner application screen](docs/portfolio/result.png)
 
